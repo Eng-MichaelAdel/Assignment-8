@@ -1,0 +1,12 @@
+{
+  "name": "assignment-8",
+  "version": "1.0.0",
+  "main": "./src/main.js",
+  "scripts": {
+    "dev": "node --watch ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
