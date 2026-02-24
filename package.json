@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "./src/main.js",
   "scripts": {
-    "dev": "node --watch ."
+    "dev": "cross-env NODE_ENV=development node --watch-path=. ."
   },
   "keywords": [],
   "author": "",
