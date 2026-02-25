@@ -3,6 +3,7 @@ import { DB_NAME, DB_URL } from "../../config/config.service.js";
 
 const client = new MongoClient(DB_URL, { serverSelectionTimeoutMS: 5000 });
 
+/** @type {import("mongodb").Db} */
 export let db;
 export const authenticateDB = async () => {
   try {
