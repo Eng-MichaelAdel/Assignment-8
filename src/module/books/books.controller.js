@@ -18,10 +18,8 @@ router.post("/batch", async (req, res, next) => {
 // ~ 8. Update the book with title “Future” change the year to be 2022.
 router.patch("/:title", async (req, res, next) => {
   const result = await updateBookByTitle(req.params.title, req.body);
-  if (!result.matchedCount) {
-    throw new Error("there is no book of these title", { cause: { status: 404 } });
-  }
-  return res.json(result);
+
+  return res.json({ acknowledged: result.acknowledged, modifiedCount: result.modifiedCount, matchedCount: result.matchedCount });
 });
 
 export default router;

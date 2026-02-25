@@ -10,5 +10,9 @@ export const insertManyDocumentToBookCol = async (docs) => {
 };
 export const updateBookByTitle = async (title, updatedInfo) => {
   const db = getDB();
-  return await db.collection("books").updateOne({ title }, { $set: { ...updatedInfo } });
+  const updated = await db.collection("books").updateOne({ title }, { $set: { ...updatedInfo } });
+  if (!updated.matchedCount) {
+    throw new Error("there is no book of these title", { cause: { status: 404 } });
+  }
+  return updated;
 };
