@@ -35,7 +35,7 @@ const bootstrap = async () => {
     } else {
       status = error.cause?.status ?? 500;
       message = status === 500 ? "something went wrong" : (error.message ?? "something went wrong");
-      console.log({ errooooooor: error });
+      console.log({ error });
     }
 
     return res.status(status).json({ message, stack: NODE_ENV === "development" ? error.stack : undefined, error });

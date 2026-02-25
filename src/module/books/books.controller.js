@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { insertDocumentToBookCol, insertManyDocumentToBookCol } from "./books.service.js";
+import { insertDocumentToBookCol, insertManyDocumentToBookCol, updateBookByTitle } from "./books.service.js";
 
 const router = Router();
 
@@ -13,6 +13,15 @@ router.post("/", async (req, res, next) => {
 router.post("/batch", async (req, res, next) => {
   const result = await insertManyDocumentToBookCol(req.body);
   return res.status(201).json(result);
+});
+
+// ~ 8. Update the book with title “Future” change the year to be 2022.
+router.patch("/:title", async (req, res, next) => {
+  const result = await updateBookByTitle(req.params.title, req.body);
+  if (!result.matchedCount) {
+    throw new Error("there is no book of these title", { cause: { status: 404 } });
+  }
+  return res.json(result);
 });
 
 export default router;

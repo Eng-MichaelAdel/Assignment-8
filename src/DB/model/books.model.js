@@ -7,9 +7,5 @@ export const createBooksModel = async () => {
   return await db.createCollection("books", { validator: { $and: [{ title: { $exists: true } }, { title: { $type: "string" } }, { title: { $ne: "" } }] } });
 };
 
-export const booksModel = () => {
-  const db = getDB();
-  return db.collection("books");
-};
 
 
