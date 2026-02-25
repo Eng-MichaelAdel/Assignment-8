@@ -1,7 +1,7 @@
 import express from "express";
 import { NODE_ENV, PORT } from "../config/config.service.js";
 import { authenticateDB } from "./DB/db.connection.js";
-import { collectionsRouter } from "./module/index.js";
+import { booksRouter, collectionsRouter } from "./module/index.js";
 import { MongoServerError } from "mongodb";
 
 const bootstrap = async () => {
@@ -15,6 +15,7 @@ const bootstrap = async () => {
   app.use(express.json());
 
   app.use("/collection", collectionsRouter);
+  app.use("/books",booksRouter)
 
   // error handling
   app.use((error, req, res, next) => {
@@ -32,7 +33,7 @@ const bootstrap = async () => {
 
     return res.status(status).json({ message, stack: NODE_ENV === "development" ? error.stack : undefined, error });
   });
-  
+
   // server config
   const port = PORT;
   app.listen(port, () => {
