@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createauthorsCollection, createBooksCollection } from "./collections.service.js";
+import { createauthorsCollection, createBooksCollection, createLogsCollection } from "./collections.service.js";
 
 const router = Router();
 
@@ -14,6 +14,12 @@ router.post("/authors", async (req, res, next) => {
   const result = await createauthorsCollection(req.body);
   console.log(result);
   return res.status(201).json(result);
+});
+
+// ~ 3. Create a capped collection named “logs” with a size limit of 1MB.
+router.post("/logs/capped", async (req, res, next) => {
+  await createLogsCollection();
+  return res.status(201).json({ message: "OK : 1" });
 });
 
 export default router;

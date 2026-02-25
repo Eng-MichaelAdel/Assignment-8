@@ -1,13 +1,15 @@
 import { getDB } from "../../DB/db.connection.js";
-import { createBooksModel } from "../../DB/model/index.js";
-
+import { createBooksModel, createLogsCappedModel } from "../../DB/model/index.js";
 
 export const createBooksCollection = async () => {
   return await createBooksModel();
 };
+
 export const createauthorsCollection = async (autorData) => {
-  const db = getDB()
-  return await db.collection("authors").insertOne({...autorData});
+  const db = getDB();
+  return await db.collection("authors").insertOne({ ...autorData });
 };
 
-
+export const createLogsCollection = async () => {
+  return await createLogsCappedModel();
+};
