@@ -14,9 +14,15 @@ const bootstrap = async () => {
   // parse the req body
   app.use(express.json());
 
+  // Created Routers
   app.use("/collection", collectionsRouter);
-  app.use("/books",booksRouter)
-  app.use("/logs",logsRouter)
+  app.use("/books", booksRouter);
+  app.use("/logs", logsRouter);
+
+  // handle invalid routing
+  app.use("{/*dummy}", (req, res, next) => {
+    return res.status(404).json({ message: "Invalid application routing" });
+  });
 
   // error handling
   app.use((error, req, res, next) => {
