@@ -1,7 +1,7 @@
 import express from "express";
 import { NODE_ENV, PORT } from "../config/config.service.js";
 import { authenticateDB } from "./DB/db.connection.js";
-import { booksRouter, collectionsRouter } from "./module/index.js";
+import { booksRouter, collectionsRouter, logsRouter } from "./module/index.js";
 import { MongoServerError } from "mongodb";
 
 const bootstrap = async () => {
@@ -16,6 +16,7 @@ const bootstrap = async () => {
 
   app.use("/collection", collectionsRouter);
   app.use("/books",booksRouter)
+  app.use("/logs",logsRouter)
 
   // error handling
   app.use((error, req, res, next) => {
