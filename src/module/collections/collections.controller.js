@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createauthorsCollection, createBooksCollection, createLogsCollection } from "./collections.service.js";
+import { createauthorsCollection, createBooksCollection, createIndexToBooksCollection, createLogsCollection } from "./collections.service.js";
 
 const router = Router();
 
@@ -20,6 +20,12 @@ router.post("/authors", async (req, res, next) => {
 router.post("/logs/capped", async (req, res, next) => {
   await createLogsCollection();
   return res.status(201).json({ message: "OK : 1" });
+});
+
+// ~ 4. Create an index on the books collection for the title field.
+router.post("/books/index", async (req, res, next) => {
+  const result = await createIndexToBooksCollection();
+  return res.status(201).json(result);
 });
 
 export default router;

@@ -13,3 +13,8 @@ export const createauthorsCollection = async (autorData) => {
 export const createLogsCollection = async () => {
   return await createLogsCappedModel();
 };
+
+export const createIndexToBooksCollection = async()=>{
+  const db=getDB()
+  return db.collection("books").createIndex({title:1})
+}
