@@ -2,6 +2,7 @@
   "name": "assignment-8",
   "version": "1.0.0",
   "main": "./src/main.js",
+  "type": "module",
   "scripts": {
     "dev": "cross-env NODE_ENV=development node --watch-path=. ."
   },
