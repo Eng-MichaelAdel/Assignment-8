@@ -1,5 +1,6 @@
 import { Router } from "express";
 import {
+    deleteBooksBeforeYear,
   getBookByTitle,
   getBooksBetweenYears,
   getBooksByGener,
@@ -65,6 +66,12 @@ router.get("/year-integer", async (req, res, next) => {
 router.get("/exclude-genres", async (req, res, next) => {
   const books = await getBooksExcludeGenres(req.query);
   return res.json(books);
+});
+
+// ~ 15. Delete all books published before 2000.
+router.delete("/before-year", async (req, res, next) => {
+  const result = await deleteBooksBeforeYear(Number(req.query.year));
+  return res.json(result);
 });
 
 export default router;

@@ -82,7 +82,7 @@ export const getBooksOfIntType = async () => {
 export const getBooksExcludeGenres = async (ExcludeGenres) => {
   const db = getDB();
 
-//   finding books using case-insensitive regex to exclude documents that match certain patterns, ignoring uppercase/lowercase
+  //   finding books using case-insensitive regex to exclude documents that match certain patterns, ignoring uppercase/lowercase
   const books = await db
     .collection("books")
     .find({ genres: { $nin: ExcludeGenres.genre.map((g) => new RegExp(`^${g}$`, "i")) } })
@@ -92,3 +92,18 @@ export const getBooksExcludeGenres = async (ExcludeGenres) => {
   }
   return books;
 };
+
+export const deleteBooksBeforeYear = async (year) => {
+  const db = getDB();
+  if (isNaN(year)) {
+    throw new Error("Invalid year format", { cause: { status: 400 } });
+  }
+  const res = await db.collection("books").deleteMany({ year: { $lte: year } });
+  if (!res.deletedCount) {
+    throw new Error("no books founded below these year", { cause: { status: 404 } });
+  }
+console.log(res);
+
+  return res;
+};
+
