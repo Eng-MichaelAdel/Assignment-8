@@ -1,11 +1,15 @@
 import { Router } from "express";
 import {
     deleteBooksBeforeYear,
+  filterBooksByYear,
+  filterBooksByYearWithProjection,
   getBookByTitle,
   getBooksBetweenYears,
   getBooksByGener,
   getBooksExcludeGenres,
+  getBooksIncludeUnwind,
   getBooksInPagination,
+  getBooksJoiningWithLogs,
   getBooksOfIntType,
   insertDocumentToBookCol,
   insertManyDocumentToBookCol,
@@ -71,6 +75,30 @@ router.get("/exclude-genres", async (req, res, next) => {
 // ~ 15. Delete all books published before 2000.
 router.delete("/before-year", async (req, res, next) => {
   const result = await deleteBooksBeforeYear(Number(req.query.year));
+  return res.json(result);
+});
+
+// ~ 16. Using aggregation Functions, Filter books published after 2000 and sort them by year descending.
+router.get("/aggregate1", async (req, res, next) => {
+  const result = await filterBooksByYear();
+  return res.json(result);
+});
+
+// ~ 17. Using aggregation functions, Find all books published after the year 2000. For each matching book, show only the title, author, and year fields.
+router.get("/aggregate2", async (req, res, next) => {
+  const result = await filterBooksByYearWithProjection();
+  return res.json(result);
+});
+
+// ~ 18. Using aggregation functions,break an array of genres into separate documents.
+router.get("/aggregate3", async (req, res, next) => {
+  const result = await getBooksIncludeUnwind();
+  return res.json(result);
+});
+
+// ~ 19. Using aggregation functions, Join the books collection with the logs collection.
+router.get("/aggregate4", async (req, res, next) => {
+  const result = await getBooksJoiningWithLogs();
   return res.json(result);
 });
 

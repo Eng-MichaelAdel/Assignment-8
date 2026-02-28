@@ -102,8 +102,70 @@ export const deleteBooksBeforeYear = async (year) => {
   if (!res.deletedCount) {
     throw new Error("no books founded below these year", { cause: { status: 404 } });
   }
-console.log(res);
+  console.log(res);
 
   return res;
 };
 
+export const filterBooksByYear = async () => {
+  const db = getDB();
+  const res = await db
+    .collection("books")
+    .aggregate([{ $match: { year: { $gt: 2000 } } }, { $sort: { year: -1 } }])
+    .toArray();
+  if (res.length === 0) {
+    throw new Error("no books founded", { cause: { status: 404 } });
+  }
+  console.log(res);
+
+  return res;
+};
+
+export const filterBooksByYearWithProjection = async () => {
+  const db = getDB();
+  const res = await db
+    .collection("books")
+    .aggregate([{ $match: { year: { $gt: 2000 } } }, { $project: { year: 1, title: 1, author: 1, _id: 0 } }])
+    .toArray();
+  if (res.length === 0) {
+    throw new Error("no books founded", { cause: { status: 404 } });
+  }
+  console.log(res);
+
+  return res;
+};
+
+export const getBooksIncludeUnwind = async () => {
+  const db = getDB();
+  const res = await db
+    .collection("books")
+    .aggregate([{ $unwind: { path: "$genres", includeArrayIndex: "index", preserveNullAndEmptyArrays: true } }])
+    .toArray();
+  if (res.length === 0) {
+    throw new Error("no books founded", { cause: { status: 404 } });
+  }
+  console.log(res);
+
+  return res;
+};
+
+export const getBooksJoiningWithLogs = async () => {
+  const db = getDB();
+  const res = await db
+    .collection("books")
+    .aggregate([{
+  $lookup: {
+    from: "logs",
+    localField: "_id",
+    foreignField: "book_id",
+    as: "logs"
+  }
+}])
+    .toArray();
+  if (res.length === 0) {
+    throw new Error("no books founded", { cause: { status: 404 } });
+  }
+  console.log(res);
+
+  return res;
+};
