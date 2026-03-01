@@ -153,14 +153,16 @@ export const getBooksJoiningWithLogs = async () => {
   const db = getDB();
   const res = await db
     .collection("books")
-    .aggregate([{
-  $lookup: {
-    from: "logs",
-    localField: "_id",
-    foreignField: "book_id",
-    as: "logs"
-  }
-}])
+    .aggregate([
+      {
+        $lookup: {
+          from: "logs",
+          localField: "_id",
+          foreignField: "book_id",
+          as: "logs",
+        },
+      },
+    ])
     .toArray();
   if (res.length === 0) {
     throw new Error("no books founded", { cause: { status: 404 } });

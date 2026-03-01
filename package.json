@@ -4,7 +4,8 @@
   "main": "./src/main.js",
   "type": "module",
   "scripts": {
-    "dev": "cross-env NODE_ENV=development node --watch-path=. ."
+    "dev": "cross-env NODE_ENV=development node --watch-path=. .",
+    "bonus": "node --watch ./bonus.js"
   },
   "keywords": [],
   "author": "",
